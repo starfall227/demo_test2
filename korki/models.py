@@ -23,14 +23,14 @@ class Zayavka(models.Model):
         ('kvalif', 'Повышение квалификации'),
     ]
 
-    polzvoatel = models.ForeignKey(Polzovatel, on_delete=models.CASCADE)
+    polzovatel = models.ForeignKey(Polzovatel, on_delete=models.CASCADE)
     kyrs_imya = models.CharField(max_length=255, choices=VYBOR)
     start_data = models.DateField()
     oplata_metod = models.CharField(max_length=150, choices=OPLATA)
     status = models.CharField(max_length=150, choices=STATUS, default='novaya')
 
 class Otziv(models.Model):
-    polzvoatel = models.ForeignKey(Polzovatel, on_delete=models.CASCADE)
+    polzovatel = models.ForeignKey(Polzovatel, on_delete=models.CASCADE)
     zayavka = models.ForeignKey(Zayavka, on_delete=models.CASCADE)
     ocenka = models.PositiveSmallIntegerField()
     komment = models.TextField()
