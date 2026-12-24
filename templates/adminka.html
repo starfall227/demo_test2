@@ -1,0 +1,38 @@
+{% extends "baza.html" %}
+{% block zagolovok %}Панель администратора{% endblock zagolovok %}
+{% block kontent %}
+<h1>Панель администратора</h1>
+<table>
+    <tr>
+        <th>Пользователь</th>
+        <th>Телефон</th>
+        <th>Курс</th>
+        <th>Дата</th>
+        <th>Оплата</th>
+        <th>Статус</th>
+        <th>Другое</th>
+    </tr>
+    {% for z in zayavki %}
+      <tr>
+        <td>{{ z.polzovatel.fio }} ({{ z.polzovatel.username}})</td>
+        <td>{{ z.polzovatel.telefon }}</td>
+        <td>{{ z.kyrs_imya }}</td>
+        <td>{{ z.start_data }}</td>
+        <td>{{ z.get_oplata_metod_display }}</td>
+        <td>{{ z.get_status_display }}</td>
+        <td>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="zayavka_id" valie="{{ z.id }}">
+                <select name="status">
+                {% for kod, nazvanie in spisol_statusov %}
+                  <option value="{{ kod }}" {% if z.status == kod  %}selected{% endif %}>{{ nazvanie }}</option>
+                {% endfor %}
+                </select>
+                <button type="submit">Сохранить</button>
+            </form>
+        </td>
+      </tr>
+    {% endfor %}
+</table>
+{% endblock kontent %}

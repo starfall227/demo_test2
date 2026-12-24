@@ -1,0 +1,18 @@
+{% extends "baza.html" %}
+{% block zagolovok %}Мои заявки{% endblock zagolovok %}
+{% block kontent %}
+<h1>Мои заявки</h1>
+<a href="{% url "sozdat_zayavky" %}">+ Сформировать заявку</a>
+
+{% for z in zayavki %}
+   <div>
+      <p><strong>Курс: </strong>{{ z.kyrs_imya }}</p>
+      <p><strong>Дата начала: </strong>{{ z.start_data }}</p>
+      <p><strong>Оплата: </strong>{{ z.get_oplata_metod_display }}</p>
+      <p><strong>Статус: </strong>{{ z.get_status_display }}</p>
+      <a href="{% url "dobavit_otziv" z.id %}">Отправить отзыв</a>
+   </div>
+   {% empty %}
+   <p>У вас пока нет заявок</p>
+{% endfor %}
+{% endblock kontent %}
