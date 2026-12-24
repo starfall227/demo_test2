@@ -16,8 +16,21 @@ class Zayavka(models.Model):
         ('nalik', 'Наличными'),
         ('perevod', 'По номеру телефона'),
     ]
+    VYBOR = [
+        ('angl_yaz', 'Английский язык'),
+        ('prog_nach', 'Программирование для начинающих'),
+        ('kvalif', 'Повышение квалификации'),
+    ]
 
     polzvoatel = models.ForeignKey(Polzovatel, on_delete=models.CASCADE)
-    kyrs_imya = models.CharField(max_length=255)
+    kyrs_imya = models.CharField(max_length=255, choices=VYBOR)
     start_data = models.DateField()
-    data_rojdeniya = models.DateField()
+    data_rojdeniya = models.DateField(blank=True, null=True, verbose_name='Дата рождения')
+    oplata_metod = models.CharField(max_length=150, choices=OPLATA)
+    status = models.CharField(max_length=150, choices=STATUS, default='novaya')
+
+class Otziv(models.Model):
+    polzvoatel = models.ForeignKey(Polzovatel, on_delete=models.CASCADE)
+    zayavka = models.ForeignKey(Zayavka, on_delete=models.CASCADE)
+    ocenka = models.PositiveSmallIntegerField()
+    komment = models.TextField()
