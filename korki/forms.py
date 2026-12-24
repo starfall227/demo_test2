@@ -11,7 +11,7 @@ class RegistraciyaForm(UserCreationForm):
     )
     fio = forms.CharField(
         label='ФИО',
-        validators=[RegexValidator(r'^[а-Яа-яЁё\s]+$', 'Только кириллица и пробелы')]
+        validators=[RegexValidator(r'^[А-Яа-яЁё\s]+$', 'Только кириллица и пробелы')]
     )
     telefon = forms.CharField(
         label='Телефон',
