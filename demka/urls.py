@@ -16,7 +16,16 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from korki import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('registraciya/', views.registraciya_view, name='registraciya'),
+    path('login/', views.login_view, name='login'),
+    path('vyhod/', views.vyhod_view, name='vyhod'),
+
+    path('', views.my_kabinet_view, name='my_kabinet'),
+    path('sozdat_zayavky', views.sozdat_zayavky_view, name='sozdat_zayavky'),
+    path('dobavit_otziv/<int:zayavka_id>/', views.dobavit_otziv_view, name='dobavit_otziv'),
+    path('adminka/', views.adminka_view, name='adminka')
 ]

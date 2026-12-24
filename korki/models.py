@@ -5,6 +5,7 @@ class Polzovatel(AbstractUser):
     fio = models.CharField(max_length=255, verbose_name='ФИО')
     telefon = models.CharField(max_length=15, verbose_name='Телефон')
     pochta = models.EmailField(unique=True, verbose_name='Электронная почта')
+    data_rojdeniya = models.DateField(blank=True, null=True, verbose_name='Дата рождения')
 
 class Zayavka(models.Model):
     STATUS = [
@@ -25,7 +26,6 @@ class Zayavka(models.Model):
     polzvoatel = models.ForeignKey(Polzovatel, on_delete=models.CASCADE)
     kyrs_imya = models.CharField(max_length=255, choices=VYBOR)
     start_data = models.DateField()
-    data_rojdeniya = models.DateField(blank=True, null=True, verbose_name='Дата рождения')
     oplata_metod = models.CharField(max_length=150, choices=OPLATA)
     status = models.CharField(max_length=150, choices=STATUS, default='novaya')
 
