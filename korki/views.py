@@ -33,7 +33,7 @@ def vyhod_view(request):
 @login_required
 def my_kabinet_view(request):
     zayavki = Zayavka.objects.filter(polzovatel=request.user)
-    return redirect(request, 'my_kabinet.html', {'zayavki': zayavki})
+    return render(request, 'my_kabinet.html', {'zayavki': zayavki})
 
 @login_required
 def sozdat_zayavky_view(request):
